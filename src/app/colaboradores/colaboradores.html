@@ -1,0 +1,45 @@
+<ul class="ml-2">
+    @if(colaboradores.length === 0){
+    <span>Nenhum colaborador cadastrado</span>
+    } @else {
+    @for(colaborador of colaboradores; let i = $index; track colaborador){
+    <li>
+        <span>{{colaborador}} - {{dataNascimento[i]}} - {{valorHora[i]}} - {{quantidadeHoras[i]}} - {{valeRefeicao[i]}}
+            - {{valeTransporte[i]}} - {{planoSaude[i]}}</span>
+            <span class="mt-2 font-semibold text-teal-700">Salário Bruto: R$ {{ calcularSalarioBruto(i) }}</span>
+        <button class="text-yellow-500"
+            (click)="preencherCampoParaEditar(colaborador, dataNascimento[i], valorHora[i], quantidadeHoras[i], valeRefeicao[i], valeTransporte[i], planoSaude[i])"><i
+                class="fa-solid fa-pencil"></i></button>
+        <button class="text-red-700" (click)="apagar(colaborador)"><i class="fa-solid fa-trash"></i></button>
+    </li>
+    }
+    }
+</ul>
+
+<div>
+    <label for="campo-nome">Nome do colaborador</label>
+    <input type="text" id="campo-nome" class="border rounded-md" [(ngModel)]="nome">
+
+    <label for="campo-nascimento">Data de nascimento</label>
+    <input type="text" id="campo-nascimento" class="border rounded-md" [(ngModel)]="nascimento">
+
+    <label for="campo-hora">Valor da hora</label>
+    <input type="text" id="campo-hora" class="border rounded-md" [(ngModel)]="hora">
+
+    <label for="campo-quantidade">Quantidade de horas</label>
+    <input type="text" id="campo-quantidade" class="border rounded-md" [(ngModel)]="quantidade">
+
+    <label for="campo-refeicao">Vale refeição</label>
+    <input type="text" id="campo-refeicao" class="border rounded-md" [(ngModel)]="refeicao">
+
+    <label for="campo-transporte">Vale transporte</label>
+    <input type="text" id="campo-transporte" class="border rounded-md" [(ngModel)]="transporte">
+
+    <label for="campo-saude">Plano de saúde</label>
+    <input type="text" id="campo-saude" class="border rounded-md" [(ngModel)]="saude">
+
+    
+
+    
+    <button class="bg-teal-300 pt-1 pb-1 pl-2 pr-2 ml-2 rounded-sm border" (click)="salvar()">Salvar</button>
+</div>

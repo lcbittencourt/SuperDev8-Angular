@@ -1,0 +1,181 @@
+<div class="max-w-4xl mx-auto p-6">
+
+  <!-- Título -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">Cadastro de Produtos</h1>
+    <p class="text-gray-600 mt-2">Gerencie sua lista de produtos</p>
+  </div>
+
+  <!-- Formulário -->
+  <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4">
+      <i class="fa-solid fa-box mr-2"></i>
+      Novo Produto
+    </h2>
+
+    <div class="grid md:grid-cols-4 gap-4 items-end">
+
+      <div class="w-full">
+        <label 
+          for="campo-produto"
+          class="block text-gray-700 font-medium mb-2">
+          Produto
+        </label>
+
+        <input
+          id="campo-produto"
+          type="text"
+          [(ngModel)]="produto"
+          placeholder="Nome do produto"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg
+                 focus:outline-none focus:ring-2 focus:ring-teal-500
+                 focus:border-transparent transition">
+      </div>
+
+
+      <div class="w-full">
+        <label 
+          for="campo-quantidade"
+          class="block text-gray-700 font-medium mb-2">
+          Quantidade
+        </label>
+
+        <input
+          id="campo-quantidade"
+          type="text"
+          [(ngModel)]="quantidade"
+          placeholder="Quantidade"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg
+                 focus:outline-none focus:ring-2 focus:ring-teal-500
+                 focus:border-transparent transition">
+      </div>
+
+
+      <div class="w-full">
+        <label 
+          for="campo-valor"
+          class="block text-gray-700 font-medium mb-2">
+          Valor
+        </label>
+
+        <input
+          id="campo-valor"
+          type="text"
+          [(ngModel)]="valor"
+          placeholder="Valor"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg
+                 focus:outline-none focus:ring-2 focus:ring-teal-500
+                 focus:border-transparent transition">
+      </div>
+
+
+      <button
+        (click)="salvar()"
+        class="bg-gradient-to-r from-teal-400 to-teal-600
+               hover:from-teal-500 hover:to-teal-700
+               text-white font-semibold py-2 px-6 rounded-lg
+               transition transform hover:scale-105 shadow-md">
+
+        <i class="fa-solid fa-save mr-2"></i>
+        Salvar
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- Lista de produtos -->
+  <div class="bg-white rounded-lg shadow-md overflow-hidden">
+
+    <div class="bg-gradient-to-r from-teal-500 to-teal-600 px-6 py-4">
+      <h2 class="text-xl font-semibold text-white">
+        <i class="fa-solid fa-boxes-stacked mr-2"></i>
+        Lista de Produtos
+
+        <span class="text-sm ml-2 bg-teal-800 bg-opacity-20 px-2 py-1 rounded-full">
+          {{ produtos.length }} produto(s)
+        </span>
+      </h2>
+    </div>
+
+
+    @if(produtos.length === 0) {
+
+      <div class="text-center py-12">
+        <i class="fa-solid fa-box-open text-6xl text-gray-300 mb-4"></i>
+        <p class="text-gray-500 text-lg">
+          Nenhum produto cadastrado
+        </p>
+        <p class="text-gray-400">
+          Adicione seu primeiro produto no formulário acima
+        </p>
+      </div>
+
+    } @else {
+
+      <ul class="divide-y divide-gray-200">
+
+        @for(produto of produtos; let i = $index; track produto){
+
+          <li class="px-6 py-4 hover:bg-gray-50 transition">
+
+            <div class="flex items-center justify-between">
+
+              <div class="flex items-center gap-4">
+
+                <div class="w-10 h-10 bg-gradient-to-br from-teal-400 to-teal-600 rounded-full flex items-center justify-center text-white font-bold">
+                  {{ produto.charAt(0).toUpperCase() }}
+                </div>
+
+                <div>
+                  <p class="text-lg font-medium text-gray-800">
+                    {{ produto }}
+                  </p>
+
+                  <p class="text-sm text-gray-500">
+                    Quantidade: {{ quantidades[i] }} |
+                    Valor: R$ {{ valores[i] }}
+                  </p>
+                </div>
+
+              </div>
+
+
+              <div class="flex gap-2">
+
+                <button
+                  (click)="preencherCampoParaEditar(produto, quantidades[i], valores[i])"
+                  class="text-yellow-600 hover:text-yellow-700
+                         bg-yellow-50 hover:bg-yellow-100
+                         p-2 rounded-lg transition"
+                  title="Editar">
+
+                  <i class="fa-solid fa-pencil"></i>
+                </button>
+
+
+                <button
+                  (click)="apagar(produto)"
+                  class="text-red-600 hover:text-red-700
+                         bg-red-50 hover:bg-red-100
+                         p-2 rounded-lg transition"
+                  title="Excluir">
+
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+
+              </div>
+
+            </div>
+
+          </li>
+
+        }
+
+      </ul>
+
+    }
+
+  </div>
+
+</div>
